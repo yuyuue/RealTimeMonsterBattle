@@ -76,7 +76,7 @@ class Character:
         """
         self._health = max(self._health-damage, self.MIN_HEALTH)
 
-    async def attack(self, target: Character) -> None:
+    async def _attack(self, target: Character) -> None:
         """アタック
 
         引数で指定したターゲットに攻撃力分のダメージを与える
@@ -89,8 +89,11 @@ class Character:
 class Hero(Character):
     pass
 
-class Slime(Character):
+class Enemy(Character):
     pass
 
-class Goblin(Character):
+class Slime(Enemy):
+    pass
+
+class Goblin(Enemy):
     pass
