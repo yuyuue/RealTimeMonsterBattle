@@ -27,6 +27,13 @@ class Character:
 
     @property
     def name(self) -> str:
+        """概要
+
+        名前のgetter
+
+        Returns:
+            str: 名前
+        """
         return self._name
 
     @name.setter
@@ -35,6 +42,13 @@ class Character:
 
     @property
     def power(self) -> int:
+        """概要
+
+        攻撃力のgetter
+
+        Returns:
+            int: 攻撃力
+        """
         return self._power
 
     @power.setter
@@ -43,6 +57,13 @@ class Character:
 
     @property
     def health(self) -> int:
+        """概要
+
+        体力のgetter
+
+        Returns:
+            int: 体力
+        """
         return self._health
 
     @health.setter
@@ -52,6 +73,13 @@ class Character:
 
     @property
     def attack_interval(self) -> int:
+        """概要
+
+        攻撃間隔のgetter
+
+        Returns:
+            int: 攻撃間隔
+        """
         return self._attack_interval
 
     @attack_interval.setter
@@ -90,16 +118,32 @@ class Character:
 
 
 class Hero(Character):
-    pass
+    """概要
+
+    勇者のクラス
+
+    """
 
 
 class Enemy(Character):
-    pass
+    """概要
+
+    敵のスーパークラス
+
+    """
 
 
 class Slime(Enemy):
-    pass
+    """概要
+
+    スライムのクラス
+
+    """
 
 
 class Goblin(Enemy):
-    pass
+    """概要
+
+    ゴブリンのクラス
+
+    """
