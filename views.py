@@ -4,7 +4,8 @@
 
 """
 
-class Viewer():
+
+class Viewer:
     """概要
 
     表示の処理を行うクラス
@@ -14,7 +15,7 @@ class Viewer():
     def __init__(self) -> None:
         pass
 
-    def print_console(self, message:str) -> None:
+    def print_console(self, message: str) -> None:
         """概要
 
         コンソールに出力する

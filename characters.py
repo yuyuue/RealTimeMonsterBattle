@@ -4,6 +4,7 @@
 
 """
 
+
 class Character:
     """概要
 
@@ -15,9 +16,10 @@ class Character:
         health (int): 体力
         attack_interval (int): 攻撃間隔
     """
+
     MIN_HEALTH = 0
 
-    def __init__(self, name:str, power:int, health:int, attack_interval:int):
+    def __init__(self, name: str, power: int, health: int, attack_interval: int):
         self._name = name
         self._power = power
         self._health = health
@@ -28,7 +30,7 @@ class Character:
         return self._name
 
     @name.setter
-    def name(self, value:str):
+    def name(self, value: str):
         self._name = value
 
     @property
@@ -36,7 +38,7 @@ class Character:
         return self._power
 
     @power.setter
-    def power(self, value:int):
+    def power(self, value: int):
         self._power = value
 
     @property
@@ -44,7 +46,7 @@ class Character:
         return self._health
 
     @health.setter
-    def health(self, value:int):
+    def health(self, value: int):
         if value < self.MIN_HEALTH:
             raise ValueError("体力が最低値を下回っています。")
 
@@ -66,7 +68,7 @@ class Character:
         """
         return self._health <= 0
 
-    def damaged(self, damage:int) -> None:
+    def damaged(self, damage: int) -> None:
         """ダメージ
 
         引数で指定したダメージを受ける
@@ -74,7 +76,7 @@ class Character:
         Args:
             damage (int): 受けるダメージ
         """
-        self._health = max(self._health-damage, self.MIN_HEALTH)
+        self._health = max(self._health - damage, self.MIN_HEALTH)
 
     async def _attack(self, target: Character) -> None:
         """アタック
@@ -86,14 +88,18 @@ class Character:
         """
         target.damaged(self._power)
 
+
 class Hero(Character):
     pass
+
 
 class Enemy(Character):
     pass
 
+
 class Slime(Enemy):
     pass
+
 
 class Goblin(Enemy):
     pass

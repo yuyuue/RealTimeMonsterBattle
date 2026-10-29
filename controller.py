@@ -6,9 +6,10 @@
 
 from characters import Enemy, Hero
 
-class Controller():
+
+class Controller:
     """概要
-    
+
     ゲームのコントローラー
 
     Attributes:
@@ -22,6 +23,13 @@ class Controller():
 
     @property
     def hero(self) -> Hero:
+        """概要
+
+        勇者のgetter
+
+        Returns:
+            :obj:`Hero`:勇者
+        """
         return self._hero
 
     @hero.setter
