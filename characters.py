@@ -4,7 +4,6 @@
 
 """
 
-
 class Character:
     """概要
 
@@ -106,7 +105,7 @@ class Character:
         """
         self._health = max(self._health - damage, self.MIN_HEALTH)
 
-    async def _attack(self, target: Character) -> None:
+    def attack(self, target: Character) -> None:
         """アタック
 
         引数で指定したターゲットに攻撃力分のダメージを与える
