@@ -128,10 +128,42 @@ class Controller:
         戦闘を行う
         """
         self._start_battle()
-        # 攻撃を開始 x キャラクター
+        # 全てのエネミーが勇者に攻撃
+        attack_tasks: list[asyncio.Task[Enemy | Hero | None]] = []
+        for enemy in self._enemies:
+            attack_tasks.append(
+                asyncio.create_task(self.attack_with_interval(enemy, self.hero))
+                )
+        # 勇者が1匹目のエネミーに攻撃
+        attack_tasks.append(
+            asyncio.create_task(self.attack_with_interval(self.hero, self.enemies[0]))
+            )
+
         # 結果取得
-        # 勇者が死ぬ or エネミー全滅
-        # ゲームエンド
+        for task in asyncio.as_completed(attack_tasks):
+            dead_character = await task
+            if isinstance(dead_character, Hero):
+                # 残りのタスクを全てキャンセル
+                for i in attack_tasks:
+                    i.cancel()
+                break
+            elif isinstance(dead_character, Enemy):
+                # エネミーが残っているか確認
+                for enemy in self._enemies:
+                    # エネミー残ってる -> 勇者が別のエネミー攻撃するタスク予約
+                    if not enemy.is_dead():
+                        attack_tasks.append(
+                            asyncio.create_task(self.attack_with_interval(self.hero, enemy))
+                        )
+                        break
+                else:
+                    # エネミー全滅 -> タスクキャンセル
+                    for i in attack_tasks:
+                        i.cancel()
+                    break
+            elif dead_character is None:
+                pass
+
         self._end_battle()
 
     def _start_battle(self) -> None:
@@ -154,19 +186,39 @@ class Controller:
         self._viewer.print_console("========== BATTLE END ==========")
 
 
-    # TODO: AIに適当に作らせたので修正必要
-    async def attack_with_interval(self, attacker: Hero | Enemy, target: Hero | Enemy) -> None:
+    async def attack_with_interval(
+            self,
+            attacker: Hero | Enemy,
+            target: Hero | Enemy
+        ) -> Hero | Enemy | None:
         """概要
 
         攻撃間隔で攻撃を行う
 
+        キャラクターが死んだときに死んだキャラクターを返す
+
         Args:
             attacker (Hero | Enemy):攻撃するキャラクター
             target (Hero | Enemy):攻撃されるキャラクター
+        
+        Returns:
+            (Hero | Enemy | None):死んだキャラクター
         """
+        if attacker.is_dead():
+            return attacker
+        elif target.is_dead():
+            return target
         while not self._is_battle_over:
             if attacker.is_dead() or target.is_dead():
                 break
             attacker.attack(target)
             self._viewer.print_console(f"{attacker.name}の攻撃！{target.name}に{attacker.power}のダメージ！")
+            if attacker.is_dead() or target.is_dead():
+                break
             await asyncio.sleep(attacker.attack_interval)
+        if attacker.is_dead():
+            return attacker
+        elif target.is_dead():
+            return target
+        else:
+            return None
